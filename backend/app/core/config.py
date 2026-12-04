@@ -1,4 +1,4 @@
-﻿"""Application configuration."""
+"""Application configuration."""
 
 import json
 from functools import lru_cache
@@ -11,6 +11,10 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 ENV_FILE = BACKEND_DIR / ".env"
+_DEVELOPMENT_JWT_SECRET = "investguide-development-secret-change-me"
+_DEVELOPMENT_DATABASE_URL = (
+    "postgresql+psycopg://investguide_user:investguide_password@localhost:5432/investguide"
+)
 
 
 class Settings(BaseSettings):
@@ -24,7 +28,7 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
 
     database_url: str = Field(
-        default="postgresql+psycopg://investguide_user:investguide_password@localhost:5432/investguide",
+        default=_DEVELOPMENT_DATABASE_URL,
         validation_alias="DATABASE_URL",
     )
 
@@ -39,7 +43,7 @@ class Settings(BaseSettings):
         validation_alias="INGESTION_MODE",
     )
     jwt_secret_key: str = Field(
-        default="investguide-development-secret-change-me",
+        default=_DEVELOPMENT_JWT_SECRET,
         validation_alias="JWT_SECRET_KEY",
     )
     jwt_algorithm: str = Field(default="HS256", validation_alias="JWT_ALGORITHM")
@@ -83,6 +87,32 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return value.strip().upper()
         return value
+
+
+def validate_runtime_settings(settings: Settings) -> None:
+    """Reject known development defaults when starting in production."""
+    if settings.environment.strip().lower() not in {"production", "prod"}:
+        return
+
+    problems: list[str] = []
+    if settings.debug:
+        problems.append("APP_DEBUG must be false")
+    if settings.allow_development_data:
+        problems.append("ALLOW_DEVELOPMENT_DATA must be false")
+    if len(settings.jwt_secret_key) < 32 or settings.jwt_secret_key == _DEVELOPMENT_JWT_SECRET:
+        problems.append("JWT_SECRET_KEY must be a unique secret of at least 32 characters")
+    if settings.admin_owner_email.strip().lower() == "owner@investguide.local":
+        problems.append("ADMIN_OWNER_EMAIL must not use the development Owner address")
+    if settings.admin_owner_password == "ChangeMe123!" or len(settings.admin_owner_password) < 12:
+        problems.append("ADMIN_OWNER_PASSWORD must be changed and contain at least 12 characters")
+    if settings.database_url == _DEVELOPMENT_DATABASE_URL or "investguide_password" in settings.database_url:
+        problems.append("DATABASE_URL must not use the development database credentials")
+    if any("localhost" in origin.lower() or "127.0.0.1" in origin for origin in settings.cors_origins):
+        problems.append("CORS_ORIGINS must not contain localhost origins in production")
+
+    if problems:
+        details = "; ".join(problems)
+        raise ValueError(f"Unsafe production configuration: {details}")
 
 
 def get_masked_database_url(database_url: str) -> str:
