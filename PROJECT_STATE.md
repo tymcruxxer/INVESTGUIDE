@@ -21,10 +21,10 @@ InvestGuide is an AI-powered Zimbabwean investment intelligence and education pl
 - [x] Inspect `AGENT.md`, root/backend/frontend READMEs, PRD, project state, context history, and connector/ingestion architecture documents.
 - [x] Confirm Sprint 056 is the latest recorded completed sprint.
 - [x] Identify malformed literal newline markers in `backend/app/api/v1/router.py`.
-- [ ] Repair router and add route-registration regression test.
-- [ ] Add production runtime configuration validation and tests.
-- [ ] Add GitHub Actions backend/frontend CI.
-- [ ] Reconcile current-state documentation and append Sprint 057 history.
+- [x] Repair router and add route-registration regression test.
+- [x] Add production runtime configuration validation and tests.
+- [x] Add GitHub Actions backend/frontend CI.
+- [x] Reconcile current-state documentation and append Sprint 057 history.
 - [ ] Review CI results and close sprint only when acceptance criteria pass.
 
 ## Current implementation status
