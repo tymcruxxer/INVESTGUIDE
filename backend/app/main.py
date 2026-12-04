@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1.router import api_router
-from app.core.config import get_masked_database_url, get_settings
+from app.core.config import get_masked_database_url, get_settings, validate_runtime_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import RequestLoggingMiddleware
@@ -26,6 +26,7 @@ def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
     configure_logging()
     settings = get_settings()
+    validate_runtime_settings(settings)
 
     app = FastAPI(
         title=settings.app_name,
