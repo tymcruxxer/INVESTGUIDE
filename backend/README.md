@@ -2,9 +2,9 @@
 
 FastAPI backend foundation for InvestGuide.
 
-This package currently provides application setup, environment-based configuration, logging, middleware, database session wiring, SQLAlchemy base metadata conventions, Alembic migration scaffolding, response envelope helpers, exception handlers, API versioning, a health endpoint, the investment asset domain model layer, read-only asset API routes, deterministic asset/company research endpoints, a manual development asset seed command, and the news intelligence foundation with read-only news routes, persisted content hashes for scalable duplicate detection, and a JWT authentication foundation with user-owned investor profiles.
+This package provides the FastAPI application, environment-based configuration, SQLAlchemy/PostgreSQL persistence, Alembic migrations, versioned APIs, authentication and investor profiles, asset/company/news/macro/sector/industry domains, deterministic company research, financial-statement and dividend intelligence, data-source/connector registries, ingestion operations administration, RBAC, and development seed/diagnostic tooling.
 
-Business features such as asset/news write endpoints, analytics, AI, production notifications, production deployment, portfolio tracking, watchlists, payments, and frontend personalization are intentionally not implemented yet.
+The platform is still an alpha. Deterministic analytics and research foundations exist, but broad verified live-market data coverage, executable connector workers, LLM/RAG, portfolio management, watchlists, notifications, and production deployment are not complete. Do not describe metadata-only connector administration as live ingestion.
 
 ## Requirements
 
