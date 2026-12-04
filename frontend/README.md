@@ -1,6 +1,6 @@
 # InvestGuide Frontend
 
-AI-powered Zimbabwean investment intelligence platform frontend built with Next.js 15, TypeScript, TailwindCSS, and modern fintech UI design.
+AI-powered Zimbabwean investment intelligence platform frontend built with Next.js 14.2, React 18, TypeScript, TailwindCSS, and modern fintech UI design.
 
 ## Quick Start
 
@@ -55,7 +55,7 @@ frontend/
 
 ## Technology Stack
 
-- **Framework**: Next.js 15+ with App Router
+- **Framework**: Next.js 14.2.x with App Router
 - **Language**: TypeScript 5+
 - **Styling**: TailwindCSS 3+ with dark mode
 - **UI Components**: shadcn/ui (Radix-based)
@@ -67,7 +67,7 @@ frontend/
 - **HTTP Client**: Axios
 - **Icons**: Lucide React
 - **Charts**: Recharts
-- **Build Tool**: Turbopack (Next.js 15)
+- **Build Tool**: Next.js build tooling
 
 ## Key Features
 
@@ -105,7 +105,7 @@ frontend/
 
 ```bash
 # Development
-npm run dev              # Start dev server with Turbopack
+npm run dev              # Start the Next.js development server
 
 # Production
 npm run build            # Build for production
